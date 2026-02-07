@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>飞书表格操作技能指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section h2 {
+            color: #667eea;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+        }
+
+        .section h2::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 30px;
+            background: #667eea;
+            margin-right: 15px;
+            border-radius: 4px;
+        }
+
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.4em;
+            margin: 20px 0 15px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .feature-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-card li {
+            padding: 5px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .feature-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .code-block {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+
+        .code-block .comment {
+            color: #6a9955;
+        }
+
+        .code-block .keyword {
+            color: #569cd6;
+        }
+
+        .code-block .string {
+            color: #ce9178;
+        }
+
+        .code-block .function {
+            color: #dcdcaa;
+        }
+
+        .usage-example {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .usage-example h4 {
+            color: #28a745;
+            margin-bottom: 10px;
+        }
+
+        .api-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .api-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .api-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .api-table tr:hover {
+            background: #f5f7fa;
+        }
+
+        .api-table code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 0.9em;
+            color: #d63384;
+        }
+
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        .warning-box h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .warning-box ul {
+            list-style-position: inside;
+            color: #856404;
+        }
+
+        .scenario-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            transition: border-color 0.3s;
+        }
+
+        .scenario-card:hover {
+            border-color: #667eea;
+        }
+
+        .scenario-card h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            color: #666;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .footer a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚀 飞书表格操作技能指南</h1>
+            <p>快速增删改查飞书多维表格 | 支持Wiki嵌入表格的完整操作方案</p>
+        </div>
+
+        <div class="content">
+            <!-- 核心功能 -->
+            <div class="section">
+                <h2>核心功能</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📖 数据操作</h4>
+                        <ul>
+                            <li>读取表格数据</li>
+                            <li>写入单行/批量数据</li>
+                            <li>更新指定单元格</li>
+                            <li>清除数据（保留表头）</li>
+                            <li>追加数据到末尾</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>🔧 字段处理</h4>
+                        <ul>
+                            <li>自动识别表头</li>
+                            <li>字段顺序映射</li>
+                            <li>空字段自动填充</li>
+                            <li>保留原有字段名</li>
+                            <li>支持下拉选项字段</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>✅ 数据验证</h4>
+                        <ul>
+                            <li>写入结果验证</li>
+                            <li>数据完整性检查</li>
+                            <li>错误提示和处理</li>
+                            <li>自动重试机制</li>
+                            <li>日志记录</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>🎯 表格管理</h4>
+                        <ul>
+                            <li>创建多维表格</li>
+                            <li>自定义字段创建</li>
+                            <li>批量导入数据</li>
+                            <li>转移表格所有权</li>
+                            <li>表格结构优化</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 快速开始 -->
+            <div class="section">
+                <h2>快速开始</h2>
+
+                <h3>1. 配置参数</h3>
+                <div class="code-block">
+<span class="comment"># 飞书应用配置</span>
+<span class="keyword">APP_ID</span> = <span class="string">"cli_a871be56b7fd500d"</span>
+<span class="keyword">APP_SECRET</span> = <span class="string">"pDAZMoOfj1t3wRX4WbBsweWz5lNqMNuW"</span>
+
+<span class="comment"># 表格配置</span>
+<span class="keyword">SPREADSHEET_TOKEN</span> = <span class="string">"AMbfsp0eVhgTgptSjLecWzPynDb"</span>  <span class="comment"># 表格Token</span>
+<span class="keyword">SHEET_ID</span> = <span class="string">"0uvGlM"</span>  <span class="comment"># 工作表ID（从浏览器URL获取）</span>
+                </div>
+
+                <h3>2. 核心函数使用</h3>
+                <div class="code-block">
+<span class="keyword">import</span> requests
+
+<span class="comment"># 1. 获取访问令牌</span>
+token = <span class="function">get_tenant_token</span>()
+
+<span class="comment"># 2. 读取表格数据</span>
+data = <span class="function">read_sheet_data</span>(token, SPREADSHEET_TOKEN, SHEET_ID)
+<span class="keyword">print</span>(<span class="string">f"读取到 {len(data)} 行数据"</span>)
+
+<span class="comment"># 3. 写入数据</span>
+new_data = [
+    [<span class="string">"张三"</span>, <span class="string">"销售"</span>, <span class="string">"13800138000"</span>],
+    [<span class="string">"李四"</span>, <span class="string">"技术"</span>, <span class="string">"13900139000"</span>]
+]
+result = <span class="function">write_data_to_sheet</span>(token, SPREADSHEET_TOKEN, SHEET_ID, 2, new_data)
+
+<span class="comment"># 4. 清除数据（保留表头）</span>
+<span class="function">clear_sheet_data</span>(token, SPREADSHEET_TOKEN, SHEET_ID)
+                </div>
+            </div>
+
+            <!-- API端点 -->
+            <div class="section">
+                <h2>API端点说明</h2>
+                <table class="api-table">
+                    <thead>
+                        <tr>
+                            <th>功能</th>
+                            <th>端点</th>
+                            <th>方法</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>获取访问令牌</strong></td>
+                            <td><code>/open-apis/auth/v3/tenant_access_token/internal</code></td>
+                            <td>POST</td>
+                        </tr>
+                        <tr>
+                            <td><strong>读取Sheet数据</strong></td>
+                            <td><code>/open-apis/sheets/v2/spreadsheets/{token}/values/{sheet_id}!A1:Z1000</code></td>
+                            <td>GET</td>
+                        </tr>
+                        <tr>
+                            <td><strong>写入Sheet数据</strong></td>
+                            <td><code>/open-apis/sheets/v2/spreadsheets/{token}/values</code></td>
+                            <td>PUT</td>
+                        </tr>
+                        <tr>
+                            <td><strong>创建多维表格</strong></td>
+                            <td><code>/open-apis/bitable/v1/apps</code></td>
+                            <td>POST</td>
+                        </tr>
+                        <tr>
+                            <td><strong>创建字段</strong></td>
+                            <td><code>/open-apis/bitable/v1/apps/{token}/tables/{id}/fields</code></td>
+                            <td>POST</td>
+                        </tr>
+                        <tr>
+                            <td><strong>批量导入记录</strong></td>
+                            <td><code>/open-apis/bitable/v1/apps/{token}/tables/{id}/records/batch_create</code></td>
+                            <td>POST</td>
+                        </tr>
+                        <tr>
+                            <td><strong>获取Wiki节点</strong></td>
+                            <td><code>/open-apis/wiki/v2/spaces/get_node?obj_type=wiki&token={wiki_token}</code></td>
+                            <td>GET</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 使用场景 -->
+            <div class="section">
+                <h2>实际应用场景</h2>
+
+                <div class="scenario-card">
+                    <h4>场景1: 批量导入人员信息</h4>
+                    <div class="tag">人力资源</div>
+                    <div class="tag">团队管理</div>
+                    <div class="code-block">
+<span class="comment"># 准备人员数据</span>
+members = [
+    {<span class="string">"name"</span>: <span class="string">"张三"</span>, <span class="string">"role"</span>: <span class="string">"销售"</span>, <span class="string">"phone"</span>: <span class="string">"13800138000"</span>},
+    {<span class="string">"name"</span>: <span class="string">"李四"</span>, <span class="string">"role"</span>: <span class="string">"技术"</span>, <span class="string">"phone"</span>: <span class="string">"13900139000"</span>}
+]
+
+<span class="comment"># 转换为表格格式</span>
+rows = [[m[<span class="string">"name"</span>], m[<span class="string">"role"</span>], m[<span class="string">"phone"</span>]] <span class="keyword">for</span> m <span class="keyword">in</span> members]
+
+<span class="comment"># 写入表格（从第2行开始，保留表头）</span>
+<span class="function">write_data_to_sheet</span>(token, SPREADSHEET_TOKEN, SHEET_ID, 2, rows)
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>场景2: VC专职人员报备</h4>
+                    <div class="tag">投资管理</div>
+                    <div class="tag">合规报备</div>
+                    <div class="code-block">
+<span class="comment"># 定义字段顺序</span>
+FIELD_ORDER = [
+    <span class="string">"序号"</span>, <span class="string">"VC合作伙伴名称"</span>, <span class="string">"填写人姓名"</span>, <span class="string">"填写人角色"</span>,
+    <span class="string">"VC专职人员姓名"</span>, <span class="string">"VC人员岗位角色"</span>, <span class="string">"人员类型"</span>,
+    <span class="string">"业务范围"</span>, <span class="string">"简历文件名"</span>, <span class="string">"提交日期"</span>
+]
+
+<span class="comment"># 生成报备数据</span>
+rows = [[
+    <span class="function">str</span>(i+1),
+    <span class="string">"熵变智元(北京)科技有限公司"</span>,
+    <span class="string">"可晓斌"</span>,
+    <span class="string">"伙伴操盘手"</span>,
+    member[<span class="string">"name"</span>],
+    member[<span class="string">"role"</span>],
+    <span class="string">"在职人员（3个月以上）"</span>,
+    <span class="string">"火山+其他业务"</span>,
+    <span class="function">f</span><span class="string">"{member['name']}_简历.docx"</span>,
+    <span class="string">"2026-01-13"</span>
+] <span class="keyword">for</span> i, member <span class="keyword">in</span> <span class="function">enumerate</span>(members)]
+
+<span class="comment"># 包含表头一起写入</span>
+all_rows = [FIELD_ORDER] + rows
+<span class="function">write_data_to_sheet</span>(token, SPREADSHEET_TOKEN, SHEET_ID, 1, all_rows)
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>场景3: 数据同步和追加</h4>
+                    <div class="tag">自动化</div>
+                    <div class="tag">数据同步</div>
+                    <div class="code-block">
+<span class="comment"># 读取现有数据</span>
+existing_data = <span class="function">read_sheet_data</span>(token, SPREADSHEET_TOKEN, SHEET_ID)
+<span class="keyword">print</span>(<span class="function">f</span><span class="string">"现有数据行数: {len(existing_data)}"</span>)
+
+<span class="comment"># 追加新数据到末尾</span>
+new_row_number = <span class="function">len</span>(existing_data) + 1
+new_data = [[<span class="string">"新成员"</span>, <span class="string">"新岗位"</span>, <span class="string">"13700137000"</span>]]
+<span class="function">write_data_to_sheet</span>(token, SPREADSHEET_TOKEN, SHEET_ID, new_row_number, new_data)
+
+<span class="keyword">print</span>(<span class="string">"数据追加成功!"</span>)
+                    </div>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>场景4: AI热点数据同步</h4>
+                    <div class="tag">内容运营</div>
+                    <div class="tag">资讯汇总</div>
+                    <div class="code-block">
+<span class="comment"># 使用 x_ai_hotspot_to_feishu.py 脚本</span>
+<span class="comment"># 自动获取AI热点数据并同步到飞书表格</span>
+
+<span class="keyword">from</span> x_ai_hotspot_to_feishu <span class="keyword">import</span> sync_hotspots
+
+<span class="comment"># 执行同步</span>
+<span class="function">sync_hotspots</span>()
+<span class="keyword">print</span>(<span class="string">"AI热点数据同步完成!"</span>)
+                    </div>
+                </div>
+            </div>
+
+            <!-- 注意事项 -->
+            <div class="section">
+                <h2>注意事项</h2>
+
+                <div class="warning-box">
+                    <h4>⚠️ 重要提示</h4>
+                    <ul>
+                        <li><strong>Sheet ID获取：</strong>从浏览器URL的 <code>?sheet=</code> 参数获取，格式类似 <code>0uvGlM</code></li>
+                        <li><strong>数据格式：</strong>所有数据必须是二维数组，即使是单行也要用 <code>[["数据"]]</code> 格式</li>
+                        <li><strong>范围格式：</strong>使用A1表示法，如 <code>{sheet_id}!A1:Z100</code></li>
+                        <li><strong>Token有效期：</strong>Tenant token有效期为2小时，需定期刷新</li>
+                        <li><strong>API限制：</strong>单次写入数据量建议不超过1000行</li>
+                        <li><strong>权限配置：</strong>确保飞书应用有相应的表格读写权限</li>
+                    </ul>
+                </div>
+
+                <h3>常见错误码</h3>
+                <table class="api-table">
+                    <thead>
+                        <tr>
+                            <th>错误码</th>
+                            <th>说明</th>
+                            <th>解决方法</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>0</code></td>
+                            <td>成功</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td><code>90215</code></td>
+                            <td>sheet_id不存在或格式错误</td>
+                            <td>检查浏览器URL中的sheet参数</td>
+                        </tr>
+                        <tr>
+                            <td><code>99991663</code></td>
+                            <td>没有权限访问</td>
+                            <td>在飞书应用后台配置相应权限</td>
+                        </tr>
+                        <tr>
+                            <td><code>99991664</code></td>
+                            <td>token已过期</td>
+                            <td>重新获取tenant_access_token</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 工具脚本 -->
+            <div class="section">
+                <h2>实用工具脚本</h2>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4>📊 feishu_table_manager.py</h4>
+                        <p><strong>功能：</strong>多维表格完整管理</p>
+                        <ul>
+                            <li>创建飞书多维表格</li>
+                            <li>自定义字段创建</li>
+                            <li>批量导入数据</li>
+                            <li>转移表格所有权</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>✏️ update_feishu_sheet_correct.py</h4>
+                        <p><strong>功能：</strong>Sheet表格更新（推荐）</p>
+                        <ul>
+                            <li>读取表格数据</li>
+                            <li>写入/更新数据</li>
+                            <li>清除表格内容</li>
+                            <li>自动字段映射</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>📝 generate_resumes.py</h4>
+                        <p><strong>功能：</strong>简历生成工具</p>
+                        <ul>
+                            <li>批量生成简历</li>
+                            <li>导入到飞书表格</li>
+                            <li>自动填充字段</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <h4>🔥 x_ai_hotspot_to_feishu.py</h4>
+                        <p><strong>功能：</strong>AI热点同步</p>
+                        <ul>
+                            <li>获取AI热点数据</li>
+                            <li>自动同步到表格</li>
+                            <li>定时任务支持</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 获取参数 -->
+            <div class="section">
+                <h2>如何获取配置参数</h2>
+
+                <div class="usage-example">
+                    <h4>📍 获取 wiki_token 和 spreadsheet_token</h4>
+                    <p><strong>方法1：从Wiki URL获取</strong></p>
+                    <div class="code-block">
+<span class="comment"># Wiki URL格式：</span>
+https://域名.feishu.cn/wiki/<span class="string">FCVVwRgLIiw84Qk7jERckKyNnwf</span>
+                                   ↑
+                            这就是 wiki_token
+                    </div>
+
+                    <p><strong>方法2：通过API获取spreadsheet_token</strong></p>
+                    <div class="code-block">
+<span class="keyword">GET</span> /open-apis/wiki/v2/spaces/get_node?obj_type=wiki&token={wiki_token}
+
+<span class="comment"># 返回结果中的 obj_token 就是 spreadsheet_token</span>
+                    </div>
+                </div>
+
+                <div class="usage-example">
+                    <h4>📍 获取 sheet_id</h4>
+                    <p><strong>从浏览器URL获取</strong></p>
+                    <div class="code-block">
+<span class="comment"># 完整URL示例：</span>
+https://域名.feishu.cn/wiki/FCVVwRgLIiw84Qk7jERckKyNnwf?sheet=<span class="string">0uvGlM</span>
+                                                              ↑
+                                                      这就是 sheet_id
+                    </div>
+                    <p>⚠️ 注意：sheet_id 不是 spreadsheet_token！</p>
+                </div>
+            </div>
+
+            <!-- 完整示例 -->
+            <div class="section">
+                <h2>完整代码示例</h2>
+                <div class="code-block">
+<span class="keyword">import</span> requests
+<span class="keyword">import</span> json
+
+<span class="comment"># ========== 配置区 ==========</span>
+APP_ID = <span class="string">"cli_a871be56b7fd500d"</span>
+APP_SECRET = <span class="string">"pDAZMoOfj1t3wRX4WbBsweWz5lNqMNuW"</span>
+SPREADSHEET_TOKEN = <span class="string">"AMbfsp0eVhgTgptSjLecWzPynDb"</span>
+SHEET_ID = <span class="string">"0uvGlM"</span>
+
+<span class="comment"># ========== 核心函数 ==========</span>
+<span class="keyword">def</span> <span class="function">get_tenant_token</span>():
+    <span class="string">"""获取访问令牌"""</span>
+    url = <span class="string">"https://open.feishu.cn/open-apis/auth/v3/tenant_access_token/internal"</span>
+    payload = {<span class="string">"app_id"</span>: APP_ID, <span class="string">"app_secret"</span>: APP_SECRET}
+    response = requests.post(url, json=payload)
+    <span class="keyword">return</span> response.json()[<span class="string">"tenant_access_token"</span>]
+
+<span class="keyword">def</span> <span class="function">read_sheet_data</span>(token, spreadsheet_token, sheet_id):
+    <span class="string">"""读取表格数据"""</span>
+    url = <span class="function">f</span><span class="string">"https://open.feishu.cn/open-apis/sheets/v2/spreadsheets/{spreadsheet_token}/values/{sheet_id}!A1:Z1000"</span>
+    headers = {<span class="string">"Authorization"</span>: <span class="function">f</span><span class="string">"Bearer {token}"</span>}
+    response = requests.get(url, headers=headers)
+    <span class="keyword">return</span> response.json()[<span class="string">"data"</span>][<span class="string">"valueRange"</span>][<span class="string">"values"</span>]
+
+<span class="keyword">def</span> <span class="function">write_data_to_sheet</span>(token, spreadsheet_token, sheet_id, start_row, data_rows):
+    <span class="string">"""写入数据到表格"""</span>
+    url = <span class="function">f</span><span class="string">"https://open.feishu.cn/open-apis/sheets/v2/spreadsheets/{spreadsheet_token}/values"</span>
+    headers = {<span class="string">"Authorization"</span>: <span class="function">f</span><span class="string">"Bearer {token}"</span>}
+
+    payload = {
+        <span class="string">"valueRange"</span>: {
+            <span class="string">"range"</span>: <span class="function">f</span><span class="string">"{sheet_id}!A{start_row}:Z{start_row + len(data_rows)}"</span>,
+            <span class="string">"values"</span>: data_rows
+        }
+    }
+
+    response = requests.put(url, headers=headers, json=payload)
+    <span class="keyword">return</span> response.json()
+
+<span class="comment"># ========== 使用示例 ==========</span>
+<span class="keyword">if</span> __name__ == <span class="string">"__main__"</span>:
+    <span class="comment"># 1. 获取token</span>
+    token = <span class="function">get_tenant_token</span>()
+    <span class="keyword">print</span>(<span class="string">"✓ Token获取成功"</span>)
+
+    <span class="comment"># 2. 读取数据</span>
+    data = <span class="function">read_sheet_data</span>(token, SPREADSHEET_TOKEN, SHEET_ID)
+    <span class="keyword">print</span>(<span class="function">f</span><span class="string">"✓ 读取到 {len(data)} 行数据"</span>)
+
+    <span class="comment"># 3. 写入新数据</span>
+    new_data = [
+        [<span class="string">"张三"</span>, <span class="string">"销售部"</span>, <span class="string">"13800138000"</span>, <span class="string">"zhangsan@company.com"</span>],
+        [<span class="string">"李四"</span>, <span class="string">"技术部"</span>, <span class="string">"13900139000"</span>, <span class="string">"lisi@company.com"</span>]
+    ]
+
+    result = <span class="function">write_data_to_sheet</span>(token, SPREADSHEET_TOKEN, SHEET_ID, 2, new_data)
+    <span class="keyword">print</span>(<span class="string">"✓ 数据写入成功!"</span>)
+    <span class="keyword">print</span>(<span class="function">json.dumps</span>(result, indent=2, ensure_ascii=<span class="keyword">False</span>))
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>相关资源</strong></p>
+            <a href="https://open.feishu.cn/" target="_blank">飞书开放平台</a>
+            <a href="https://open.feishu.cn/document/server-docs/docs/sheets-v3/" target="_blank">Sheets API文档</a>
+            <a href="https://open.feishu.cn/document/server-docs/docs/bitable-v1/" target="_blank">Bitable API文档</a>
+            <a href="https://open.feishu.cn/document/server-docs/docs/wiki-v2/" target="_blank">Wiki API文档</a>
+            <p style="margin-top: 20px; color: #999;">
+                创建时间: 2026-02-07 | 版本: v1.0 | 作者: Claude Code
+            </p>
+        </div>
+    </div>
+</body>
+</html>
